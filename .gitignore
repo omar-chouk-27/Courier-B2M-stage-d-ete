@@ -1,0 +1,17 @@
+cat << 'EOF' > .gitignore
+# Backend (Maven / Eclipse)
+courier-b2m-backend/target/
+courier-b2m-backend/.settings/
+courier-b2m-backend/.classpath
+courier-b2m-backend/.project
+
+# Frontend (Angular / Node)
+courier-b2m-frontend/node_modules/
+courier-b2m-frontend/.angular/
+courier-b2m-frontend/dist/
+
+# Environment & secrets
+*.env
+.env.*
+!.env.example
+EOF
