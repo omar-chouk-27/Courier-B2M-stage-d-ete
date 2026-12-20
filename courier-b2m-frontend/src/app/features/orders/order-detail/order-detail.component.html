@@ -1,0 +1,98 @@
+<div class="page">
+  <a routerLink="/orders" class="back-link">&larr; Back to board</a>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else if (order()) {
+    <h1>Order #{{ order()!.id }}</h1>
+
+    @if (errorMsg()) { <p class="error">{{ errorMsg() }}</p> }
+    @if (successMsg()) { <p class="success">{{ successMsg() }}</p> }
+
+    <div class="grid">
+      <div class="card">
+        <h3>Route</h3>
+        <p><strong>Pickup:</strong> {{ order()!.pickupAddress }}</p>
+        <p><strong>Dropoff:</strong> {{ order()!.dropoffAddress }}</p>
+        <p><strong>Distance:</strong> {{ order()!.distanceKm ? (order()!.distanceKm | number:'1.1-1') + ' km' : '—' }}</p>
+        <p><strong>Status:</strong> {{ statusLabels[order()!.status] }}</p>
+        <p><strong>Created by:</strong> {{ order()!.createdByName || '—' }}</p>
+      </div>
+
+      <div class="card">
+        <h3>Price</h3>
+        <p class="price-display">${{ order()!.price ? (order()!.price | number:'1.2-2') : '0.00' }}</p>
+
+        @if (canManage) {
+          <div class="inline-form">
+            <input type="number" step="0.01" [(ngModel)]="priceInput" />
+            <button (click)="savePrice()">Save</button>
+          </div>
+        }
+      </div>
+
+      <div class="card">
+        <h3>Courier</h3>
+        <p>{{ order()!.courierName || 'Unassigned' }}</p>
+
+        @if (canManage) {
+          <div class="inline-form">
+            <select [(ngModel)]="selectedCourierId">
+              <option [ngValue]="null">-- Select courier --</option>
+              @for (c of couriers(); track c.id) {
+                <option [ngValue]="c.id">{{ c.fullName }}</option>
+              }
+            </select>
+            <button (click)="assignCourier()">Assign</button>
+          </div>
+        }
+      </div>
+
+      <div class="card">
+        <h3>Change Status</h3>
+        <div class="status-buttons">
+          @for (s of statuses; track s) {
+            <button
+              [class.active]="order()!.status === s"
+              (click)="updateStatus(s)"
+            >
+              {{ statusLabels[s] }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Proof of Delivery</h3>
+        @if (proofs().length > 0) {
+          @for (p of proofs(); track p.id) {
+            <p class="proof-entry">Uploaded by {{ p.uploadedByName }} at {{ p.uploadedAt | date:'short' }}</p>
+          }
+        } @else {
+          <p class="muted">No proof uploaded yet.</p>
+        }
+
+        @if (canUploadProof) {
+          <label class="upload-label">
+            Upload Proof Photo
+            <input type="file" accept="image/*" (change)="onProofSelected($event)" hidden />
+          </label>
+        }
+      </div>
+
+      <div class="card">
+        <h3>Status History</h3>
+        <ul class="history-list">
+          @for (h of history(); track h.id) {
+            <li>
+              <strong>{{ labelFor(h.status) }}</strong>
+              — {{ h.changedByName }} — {{ h.changedAt | date:'short' }}
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  } @else {
+    <p>Order not found.</p>
+  }
+</div>

@@ -1,0 +1,14 @@
+.page { padding: 2rem; max-width: 600px; }
+.muted { color: #9ca3af; font-style: italic; }
+.list { display: flex; flex-direction: column; gap: 0.6rem; }
+.notif {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+}
+.notif.unread { border-left: 4px solid #4f46e5; background: #eef2ff; }
+.notif p { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: #6b7280; }
+.meta a { color: #4f46e5; }

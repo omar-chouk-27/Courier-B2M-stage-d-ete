@@ -1,0 +1,53 @@
+<div class="page">
+  <div class="header">
+    <h1>Orders Board</h1>
+    <a routerLink="/orders/new" class="btn-primary">+ New Order</a>
+  </div>
+
+  @if (errorMsg()) {
+    <p class="error">{{ errorMsg() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else {
+    <div class="board">
+      @for (column of columns(); track column.status) {
+        <div class="column">
+          <div class="column-header">
+            {{ column.label }}
+            <span class="count">{{ column.orders.length }}</span>
+          </div>
+
+          <div
+            class="drop-list"
+            cdkDropList
+            [id]="dropId(column.status)"
+            [cdkDropListData]="column.orders"
+            [cdkDropListConnectedTo]="columnIds"
+            (cdkDropListDropped)="onDrop($event, column.status)"
+          >
+            @for (order of column.orders; track order.id) {
+              <div class="card" cdkDrag>
+                <a class="card-id" [routerLink]="['/orders', order.id]">#{{ order.id }}</a>
+                <div class="card-route">
+                  <div><strong>From:</strong> {{ order.pickupAddress }}</div>
+                  <div><strong>To:</strong> {{ order.dropoffAddress }}</div>
+                </div>
+                @if (order.courierName) {
+                  <div class="card-courier">Courier: {{ order.courierName }}</div>
+                } @else {
+                  <div class="card-courier unassigned">Unassigned</div>
+                }
+                <div class="card-footer">
+                  <span>{{ order.distanceKm ? (order.distanceKm | number:'1.1-1') + ' km' : '—' }}</span>
+                  <span>{{ order.price ? '$' + (order.price | number:'1.2-2') : '—' }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

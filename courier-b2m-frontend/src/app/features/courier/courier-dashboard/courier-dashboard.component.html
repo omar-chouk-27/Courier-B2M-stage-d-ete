@@ -1,0 +1,36 @@
+<div class="page">
+  <h1>Courier Dashboard</h1>
+
+  <div class="status-bar">
+    <button class="toggle-btn" [class.online]="isOnline()" (click)="toggleOnline()">
+      {{ isOnline() ? '🟢 Online — Sharing Location' : '⚪ Offline — Go Online' }}
+    </button>
+    @if (lastLocation()) {
+      <span class="loc-info">
+        Last position: {{ lastLocation()!.lat | number:'1.4-4' }}, {{ lastLocation()!.lng | number:'1.4-4' }}
+      </span>
+    }
+  </div>
+
+  @if (errorMsg()) {
+    <p class="error">{{ errorMsg() }}</p>
+  }
+
+  <h2>My Active Orders</h2>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else if (myOrders().length === 0) {
+    <p class="muted">No active orders right now.</p>
+  } @else {
+    <div class="orders-list">
+      @for (order of myOrders(); track order.id) {
+        <a class="order-row" [routerLink]="['/orders', order.id]">
+          <span class="order-id">#{{ order.id }}</span>
+          <span>{{ order.pickupAddress }} → {{ order.dropoffAddress }}</span>
+          <span class="status-pill">{{ order.status }}</span>
+        </a>
+      }
+    </div>
+  }
+</div>

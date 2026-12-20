@@ -1,0 +1,66 @@
+<div class="page">
+  <div class="header">
+    <h1>User Management</h1>
+    <a routerLink="/admin/users/new" class="btn-primary">+ Add User</a>
+  </div>
+
+  <div class="filters">
+    <button (click)="onFilterChange('')" [class.active]="roleFilter() === ''">All</button>
+    <button (click)="onFilterChange('ADMIN')" [class.active]="roleFilter() === 'ADMIN'">Admins</button>
+    <button (click)="onFilterChange('WORKER')" [class.active]="roleFilter() === 'WORKER'">Workers</button>
+    <button (click)="onFilterChange('COURIER')" [class.active]="roleFilter() === 'COURIER'">Couriers</button>
+  </div>
+
+  @if (errorMsg()) {
+    <p class="error">{{ errorMsg() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Legal Auth</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.id) {
+          <tr>
+            <td>{{ user.fullName }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.phone || '-' }}</td>
+            <td>
+              <span [class.status-active]="!user.disabledAt" [class.status-disabled]="user.disabledAt">
+                {{ user.disabledAt ? 'Disabled' : 'Active' }}
+              </span>
+            </td>
+            <td>
+              @if (user.canSignLegalDocs) {
+                <span class="badge-yes">Authorized</span>
+                <button class="link-btn" (click)="revokeLegal(user)">Revoke</button>
+              } @else {
+                <label class="upload-label">
+                  Upload PDF
+                  <input type="file" accept="application/pdf" (change)="onLegalDocSelected($event, user)" hidden />
+                </label>
+              }
+            </td>
+            <td>
+              <button (click)="toggleActive(user)">
+                {{ user.disabledAt ? 'Enable' : 'Disable' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,0 +1,23 @@
+<div class="page">
+  <h1>Notifications</h1>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else if (notifications().length === 0) {
+    <p class="muted">No notifications yet.</p>
+  } @else {
+    <div class="list">
+      @for (n of notifications(); track n.id) {
+        <div class="notif" [class.unread]="!n.isRead" (click)="markRead(n)">
+          <p>{{ n.message }}</p>
+          <div class="meta">
+            <span>{{ n.createdAt | date:'short' }}</span>
+            @if (n.relatedOrderId) {
+              <a [routerLink]="['/orders', n.relatedOrderId]">View order #{{ n.relatedOrderId }}</a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

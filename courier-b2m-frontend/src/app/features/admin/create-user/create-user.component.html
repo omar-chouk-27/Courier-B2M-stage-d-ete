@@ -1,0 +1,45 @@
+<div class="page">
+  <h1>Add New User</h1>
+
+  <form (ngSubmit)="onSubmit()" #f="ngForm">
+    <label>
+      Full Name
+      <input name="fullName" [(ngModel)]="model.fullName" required />
+    </label>
+
+    <label>
+      Email
+      <input name="email" type="email" [(ngModel)]="model.email" required />
+    </label>
+
+    <label>
+      Password
+      <input name="password" type="password" [(ngModel)]="model.password" required />
+    </label>
+
+    <label>
+      Role
+      <select name="role" [(ngModel)]="model.role" required>
+        <option value="WORKER">Worker</option>
+        <option value="COURIER">Courier</option>
+        <option value="ADMIN">Admin</option>
+      </select>
+    </label>
+
+    <label>
+      Phone (optional)
+      <input name="phone" [(ngModel)]="model.phone" />
+    </label>
+
+    @if (errorMsg()) {
+      <p class="error">{{ errorMsg() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="!f.valid || submitting()">
+        {{ submitting() ? 'Creating...' : 'Create User' }}
+      </button>
+      <a routerLink="/admin/users">Cancel</a>
+    </div>
+  </form>
+</div>

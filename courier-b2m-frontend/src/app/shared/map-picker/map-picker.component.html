@@ -1,0 +1,12 @@
+<div class="map-picker">
+  <div class="mode-toggle">
+    <button type="button" [class.active]="activeMode === 'pickup'" (click)="setMode('pickup')">
+      📍 Set Pickup
+    </button>
+    <button type="button" [class.active]="activeMode === 'dropoff'" (click)="setMode('dropoff')">
+      🏁 Set Dropoff
+    </button>
+  </div>
+  <div #mapContainer class="map-container"></div>
+  <p class="hint">Click the map to place the {{ activeMode }} pin. Drag pins to fine-tune.</p>
+</div>

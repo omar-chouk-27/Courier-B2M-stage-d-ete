@@ -1,0 +1,39 @@
+<div class="page">
+  <h1>New Order</h1>
+  <p class="hint">Click the map to set pickup and dropoff points. Price is auto-calculated from distance.</p>
+
+  <form (ngSubmit)="onSubmit()" #f="ngForm">
+    <label>
+      Pickup Address
+      <input name="pickupAddress" [(ngModel)]="pickupAddress" required />
+    </label>
+
+    <label>
+      Dropoff Address
+      <input name="dropoffAddress" [(ngModel)]="dropoffAddress" required />
+    </label>
+
+    <app-map-picker
+      [pickup]="pickup"
+      [dropoff]="dropoff"
+      (pickupChange)="onPickupChange($event)"
+      (dropoffChange)="onDropoffChange($event)"
+    ></app-map-picker>
+
+    <label>
+      Notes (optional)
+      <textarea name="notes" [(ngModel)]="notes" rows="3"></textarea>
+    </label>
+
+    @if (errorMsg()) {
+      <p class="error">{{ errorMsg() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="!canSubmit || submitting()">
+        {{ submitting() ? 'Creating...' : 'Create Order' }}
+      </button>
+      <a routerLink="/orders">Cancel</a>
+    </div>
+  </form>
+</div>
